@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ex08 — Event Registration Web Application</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-default: #ffffff;
+      --bg-tertiary: #f5f5f5;
+      --bg-brand: #2c2c2c;
+      --bg-brand-hover: #1e1e1e;
+      --bg-neutral: #e3e3e3;
+      --text-default: #1e1e1e;
+      --text-tertiary: #757575;
+      --text-on-brand: #f5f5f5;
+      --border-default: #d9d9d9;
+      --radius-200: 8px;
+      --radius-400: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-tertiary);
+      color: var(--text-default);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-default);
+      border-bottom: 1px solid var(--border-default);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text-default);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-default);
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: var(--radius-200);
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      background: var(--bg-tertiary);
+    }
+
+    .auth-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: var(--radius-200);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--bg-brand);
+      color: var(--text-on-brand);
+    }
+
+    .btn-primary:hover {
+      background: var(--bg-brand-hover);
+    }
+
+    .btn-neutral {
+      background: var(--bg-neutral);
+      color: var(--text-default);
+      border-color: var(--border-default);
+    }
+
+    .btn-neutral:hover {
+      background: #d9d9d9;
+    }
+
+    /* Main Layout */
+    .main {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 80px 64px;
+      display: flex;
+      align-items: flex-start;
+      gap: 48px;
+    }
+
+    .event-details {
+      width: 540px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: #ededed;
+      color: var(--text-default);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 6px 12px;
+      border-radius: var(--radius-200);
+    }
+
+    .hero-title {
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--text-tertiary);
+    }
+
+    .card {
+      background: var(--bg-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-400);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .info-row svg {
+      flex-shrink: 0;
+    }
+
+    .info-label {
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+
+    .info-value {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .tier-heading {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .tier-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .tier-price {
+      font-weight: 600;
+    }
+
+    /* Form Card */
+    .form-card {
+      flex: 1;
+      background: var(--bg-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-400);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .form-subtitle {
+      font-size: 14px;
+      color: var(--text-tertiary);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-200);
+      background: var(--bg-default);
+      color: var(--text-default);
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--bg-brand);
+    }
+
+    .field textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--bg-brand);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .form-actions .btn-primary {
+      flex: 1;
+    }
+
+    .status-msg {
+      display: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-200);
+      background: #ecfdf3;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--bg-default);
+      border-top: 1px solid var(--border-default);
+      padding: 24px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+
+    @media (max-width: 1024px) {
+      .main {
+        flex-direction: column;
+        padding: 32px 24px;
+      }
+      .event-details,
+      .form-card {
+        width: 100%;
+      }
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+      .footer {
+        padding: 20px 24px;
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="8" height="8" rx="4" stroke="#1E1E1E" stroke-width="2" />
+        <rect x="13" y="3" width="8" height="8" rx="4" stroke="#1E1E1E" stroke-width="2" />
+        <rect x="3" y="13" width="8" height="8" rx="4" stroke="#1E1E1E" stroke-width="2" />
+        <circle cx="17" cy="17" r="4" stroke="#1E1E1E" stroke-width="2" />
+      </svg>
+      <span>EventHub</span>
+    </a>
+
+    <div class="nav-group">
+      <ul class="nav-links">
+        <li><a href="#" class="active">Events</a></li>
+        <li><a href="#">Schedule</a></li>
+        <li><a href="#">Speakers</a></li>
+        <li><a href="#register-form">Register</a></li>
+      </ul>
+      <div class="auth-actions">
+        <button type="button" class="btn btn-neutral">Sign in</button>
+        <button type="button" class="btn btn-primary">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="event-details">
+      <span class="badge">TECH SUMMIT 2026 &bull; LIVE &amp; IN-PERSON</span>
+      <h1 class="hero-title">Annual Tech &amp; Design Summit 2026</h1>
+      <p class="hero-desc">
+        Join 1,200+ engineers, UI/UX designers, and product leaders for two days of keynotes,
+        hands-on Figma &amp; web workshops, and networking.
+      </p>
+
+      <div class="card">
+        <div class="info-row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="18" rx="2" stroke="#1E1E1E" stroke-width="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" stroke="#1E1E1E" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <div>
+            <div class="info-label">Date &amp; Time</div>
+            <div class="info-value">December 18–19, 2026 &bull; 9:00 AM – 5:30 PM IST</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" stroke="#1E1E1E" stroke-width="2" />
+            <circle cx="12" cy="10" r="3" stroke="#1E1E1E" stroke-width="2" />
+          </svg>
+          <div>
+            <div class="info-label">Venue</div>
+            <div class="info-value">Convention Center, Hall A &bull; Bengaluru</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="#1E1E1E" stroke-width="2" />
+            <circle cx="9" cy="7" r="4" stroke="#1E1E1E" stroke-width="2" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#1E1E1E" stroke-width="2" />
+          </svg>
+          <div>
+            <div class="info-label">Availability</div>
+            <div class="info-value">142 of 500 seats remaining</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tier-heading">Available Passes</div>
+        <div class="tier-row">
+          <span>General Admission (Keynotes &amp; Expo)</span>
+          <span class="tier-price">Free</span>
+        </div>
+        <div class="tier-row">
+          <span>Workshop Pass (Hands-on Figma &amp; Web Labs)</span>
+          <span class="tier-price">$49</span>
+        </div>
+        <div class="tier-row">
+          <span>VIP All-Access (Speakers Dinner + Recordings)</span>
+          <span class="tier-price">$129</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-card" id="register-form">
+      <div>
+        <h2 class="form-title">Register for the Event</h2>
+        <p class="form-subtitle">Fill in your attendee details below to confirm your registration.</p>
+      </div>
+
+      <form id="eventForm" style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="row-2">
+          <div class="field">
+            <label for="firstName">First Name</label>
+            <input id="firstName" name="firstName" type="text" placeholder="Enter first name" required />
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name</label>
+            <input id="lastName" name="lastName" type="text" placeholder="Enter last name" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" required />
+        </div>
+
+        <div class="field">
+          <label for="ticketType">Ticket Type</label>
+          <select id="ticketType" name="ticketType">
+            <option value="General Admission (Free)">General Admission (Free)</option>
+            <option value="Workshop Pass ($49)">Workshop Pass ($49)</option>
+            <option value="VIP All-Access ($129)">VIP All-Access ($129)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="track">Preferred Track</label>
+          <select id="track" name="track">
+            <option value="UI/UX &amp; Product Design">UI/UX &amp; Product Design</option>
+            <option value="Full-Stack Web Engineering">Full-Stack Web Engineering</option>
+            <option value="AI &amp; Design Systems">AI &amp; Design Systems</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="notes">Dietary or Accessibility Notes</label>
+          <textarea id="notes" name="notes" placeholder="Optional: Let us know if you have any special requirements..."></textarea>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="terms" checked required />
+          <span>I agree to the Event Code of Conduct and Terms &amp; Conditions</span>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Complete Registration</button>
+          <button type="reset" class="btn btn-neutral">Reset Form</button>
+        </div>
+
+        <div id="statusMsg" class="status-msg"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>&copy; 2026 Tech &amp; Design Summit &bull; Ex08 Event Registration Web Application</span>
+    <span>Privacy Policy &bull; Contact Support</span>
+  </footer>
+
+  <script>
+    const form = document.getElementById("eventForm");
+    const statusMsg = document.getElementById("statusMsg");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const first = document.getElementById("firstName").value.trim();
+      const last = document.getElementById("lastName").value.trim();
+      const ticket = document.getElementById("ticketType").value;
+      statusMsg.textContent = `Registration confirmed for ${first} ${last} (${ticket}). Check your email for your pass!`;
+      statusMsg.style.display = "block";
+    });
+
+    form.addEventListener("reset", () => {
+      statusMsg.style.display = "none";
+    });
+  </script>
+</body>
+</html>

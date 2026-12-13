@@ -1,5 +1,6 @@
 # Ex08 Event Registration Web Application
 ## Date:
+13-12-2026
 
 ## AIM:
 To design, develop and deploy a web application for event registration using Figma UI tool.
@@ -34,9 +35,11 @@ Link frames to show navigation or interactions.
 Select the specific frame while generating code using Anima plugin.
 
 ## CODE:
-
+- Figma Design File: https://www.figma.com/design/ldc56lRQWdqbvflEdfEgn4
+- HTML/CSS Implementation: [index.html](index.html)
 
 ## OUTPUT:
+![Event Registration Web Application Figma Design](output.png)
 
 
 ## RESULT:
